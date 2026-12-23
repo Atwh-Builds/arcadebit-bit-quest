@@ -1,7 +1,7 @@
 {
-    "name": "Starter",
-    "version": "1.0.0",
-    "description": "ARCADE:BIT starter game",
+    "name": "BIT:QUEST",
+    "version": "0.1.0",
+    "description": "BIT:QUEST - learn the micro:bit on the Cytron ARCADE:BIT",
     "dependencies": {
         "hw---arcadebit": "file:hw/arcadebit",
         "radio": "*",
@@ -10,8 +10,15 @@
     "files": [
         "leds.ts",
         "art.ts",
+        "logo.ts",
         "sfx.ts",
-        "game.ts",
+        "txt.ts",
+        "save.ts",
+        "levels.ts",
+        "ui.ts",
+        "act.ts",
+        "act_buttons.ts",
+        "app.ts",
         "main.ts"
     ],
     "supportedTargets": [
@@ -20,20 +27,20 @@
     "preferredEditor": "tsprj",
     "palette": [
         "#000000",
-        "#f4f4f4",
+        "#ffffff",
         "#e5383b",
-        "#3a7bff",
+        "#12a6dd",
         "#ffd43b",
         "#35d05a",
-        "#101214",
-        "#ff8c1a",
-        "#4a0c10",
+        "#ff6fb5",
+        "#f29a1a",
+        "#8a5cf6",
         "#4b535d",
         "#a7b0ba",
-        "#2b3038",
-        "#181b20",
-        "#9dff7a",
-        "#0c2416",
+        "#2b3a55",
+        "#16213a",
+        "#9be8ff",
+        "#0b6b8f",
         "#000000"
     ]
 }

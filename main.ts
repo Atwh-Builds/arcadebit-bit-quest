@@ -1,9 +1,8 @@
 // ============================================================
-//  STARTER - a tiny ARCADE:BIT game to copy from.
-//  Collect the coins for 30 seconds; the best score is saved.
-//  Shows: modes, one persistent canvas with dirty flags,
-//  button events, 5x5 LEDs, sounds, settings (flash) saves.
+//  BIT:QUEST - learn the micro:bit on the Cytron ARCADE:BIT.
+//  A level-by-level adventure for ages 8-10 (English / Bahasa Melayu).
+//  (c) 2026 Cytron Technologies Sdn Bhd. All rights reserved.
 // ============================================================
 
 leds.init()
-game1.init()
+app.init()

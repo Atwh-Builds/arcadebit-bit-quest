@@ -31,7 +31,13 @@ namespace sfx {
     export function move() { bg(fx(WaveShape.Triangle, 900, 1000, 60, 0, 25)) }
     export function select() { bg(fx(WaveShape.Square, 900, 1500, 100, 0, 80)) }
     export function back() { bg(fx(WaveShape.Triangle, 900, 500, 110, 0, 90)) }
-    export function coin() { bg(fx(WaveShape.Square, 1300, 2000, 110, 0, 70)) }
-    export function bad() { bg(fx(WaveShape.Noise, 400, 100, 140, 0, 200)) }
+    export function tick() { bg(fx(WaveShape.Square, 1500, 1500, 80, 0, 30)) }
+    export function good() { bg(fx(WaveShape.Square, 1000, 1800, 110, 0, 110)) }
+    export function bad() { bg(fx(WaveShape.Noise, 400, 100, 140, 0, 220)) }
+    export function locked() { bg(fx(WaveShape.Square, 300, 200, 110, 0, 150)) }
+    export function star() { bg(fx(WaveShape.Square, 1300, 2400, 110, 0, 120)) }
+    /** a plain note, used by the sound lessons */
+    export function note(f: number, ms: number) { bg(fx(WaveShape.Triangle, f, f, 150, 120, ms)) }
     export function win() { tune([523, 659, 784, 0, 1047], 90, WaveShape.Square) }
+    export function fanfare() { tune([523, 523, 784, 0, 659, 784, 1047], 110, WaveShape.Square) }
 }
