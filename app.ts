@@ -23,7 +23,7 @@ namespace app {
     const C_ERASE = 1
     const C_UNLOCK = 2
 
-    export const VERSION = "0.1"
+    export const VERSION = "0.2"
 
     let mode = M_HOME
     let modeAt = 0
@@ -389,7 +389,7 @@ namespace app {
         c.drawTransparentImage(logo.IMG, 10, 5)
         c.print("BIT", 26, 51, art.ORANGE, ui.BIG)
         c.print(":QUEST", 62, 51, art.WHITE, ui.BIG)
-        ui.center(c, txt.T("Learn the micro:bit!", "Belajar micro:bit!"), 69, art.SKY)
+        ui.center(c, txt.T("Learn how computers work!", "Jom belajar komputer!"), 69, art.SKY)
         menuItem(c, txt.T("Play", "Main"), 82, sel == 0)
         menuItem(c, txt.T("Language: English", "Bahasa: Melayu"), 95, sel == 1)
         ui.tinyCenter(c, "\u00A9 2026 Cytron Technologies Sdn Bhd.", 107, art.LIGHT)

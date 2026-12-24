@@ -1,5 +1,5 @@
 // ============================================================
-//  ARCADE:BIT - the micro:bit 5x5 LEDs (driver: hw/arcadebit/ledmatrix.cpp)
+//  ARCADE:BIT - the 5x5 LEDs (driver: hw/arcadebit/ledmatrix.cpp)
 //  The scanning itself is done in C++ by a hardware timer
 //  (hw/arcadebit/ledmatrix.cpp), so the LEDs never flicker.
 //  This file just decides which picture to show.
@@ -12,24 +12,8 @@ namespace leds {
     let flashUntil = 0
     let sent: number[] = [-1, -1, -1, -1, -1]   // what the driver is showing now
 
-    // Patterns: 25 characters, "#" = on
-    export const HEART = ".#.#." + "#####" + "#####" + ".###." + "..#.."
-    export const STAR = "..#.." + "#####" + ".###." + ".#.#." + "#...#"
-    export const RADIO = "#...#" + ".#.#." + "..#.." + ".#.#." + "#...#"
-    export const SMILE = "....." + ".#.#." + "....." + "#...#" + ".###."
-    export const SAD = "....." + ".#.#." + "....." + ".###." + "#...#"
-    export const TICK = "....." + "....#" + "...#." + "#.#.." + ".#..."
-    export const CROSS = "#...#" + ".#.#." + "..#.." + ".#.#." + "#...#"
-    export const SWORD = "....#" + "...#." + "#.#.." + ".#..." + "#.#.."
-    export const SKULL = ".###." + "#.#.#" + "#####" + ".###." + ".#.#."
-    export const DIGITS = [
-        ".###." + "#..##" + "#.#.#" + "##..#" + ".###.",
-        "..#.." + ".##.." + "..#.." + "..#.." + ".###.",
-        "###.." + "...#." + ".##.." + "#...." + "####.",
-        "####." + "...#." + "..#.." + "#..#." + ".##..",
-        "#..#." + "#..#." + "####." + "...#." + "...#.",
-        "####." + "#...." + "###.." + "...#." + "###.."
-    ]
+    /** true on the ARCADE:BIT, where the real LEDs are driven (not in the simulator) */
+    export function present(): boolean { return ok }
 
     function parse(p: string, out: number[]) {
         for (let r = 0; r < 5; r++) {

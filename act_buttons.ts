@@ -7,9 +7,9 @@
 // ============================================================
 
 namespace act {
-    export const AB_WINDOW_MS = 250      // A and B within this time count as A+B
-    export const TAP_MAX_MS = 500
-    export const HOLD_MS = 1000
+    export const AB_WINDOW_MS = 350      // A and B within this time count as A+B
+    export const TAP_MAX_MS = 600
+    export const HOLD_MS = 800
 }
 
 class PressAct extends Activity {
@@ -88,7 +88,7 @@ class PressAct extends Activity {
         if (got == this.prompt) {
             this.done_++
             if (this.done_ >= this.p1) {
-                this.finish(act.starsFromMistakes(this.mistakes, 2))
+                this.finish(act.starsFromMistakes(this.mistakes, 3))
                 return
             }
             this.good(txt.T("Great!", "Hebat!"))
@@ -157,7 +157,7 @@ class ReactAct extends Activity {
         } else if (this.state == 2 && now - this.shownAt > 1300) {
             if (this.round >= this.p1) {
                 const avg = Math.idiv(this.totalMs, this.p1)
-                this.finish(avg < 600 ? 3 : (avg < 1000 ? 2 : 1))
+                this.finish(avg < 700 ? 3 : (avg < 1200 ? 2 : 1))
             } else this.wait()
         }
     }
@@ -183,7 +183,7 @@ class ReactAct extends Activity {
     draw(c: Image) {
         this.drawFrame(c)
         if (this.state == 0) {
-            ui.paraCenter(c, txt.T("Watch the micro:bit LEDs...", "Perhatikan LED micro:bit..."), 26, 24, art.LIGHT, 10)
+            ui.paraCenter(c, txt.T("Watch the 5x5 LEDs...", "Perhatikan LED 5x5..."), 26, 24, art.LIGHT, 10)
             for (let r = 0; r < 5; r++)
                 for (let k = 0; k < 5; k++) c.fillRect(58 + k * 9, 46 + r * 9, 6, 6, art.PANEL)
         } else if (this.state == 1) {
@@ -194,8 +194,8 @@ class ReactAct extends Activity {
             ui.center(c, txt.T("Your time:", "Masa kamu:"), 30, art.LIGHT)
             ui.centerBig(c, act.seconds(this.lastMs) + " s", 46, art.GREEN)
             let msg = txt.T("Try to be quicker!", "Cuba lebih cepat!")
-            if (this.lastMs < 600) msg = txt.T("Super fast!", "Sangat pantas!")
-            else if (this.lastMs < 1000) msg = txt.T("Good!", "Bagus!")
+            if (this.lastMs < 700) msg = txt.T("Super fast!", "Sangat pantas!")
+            else if (this.lastMs < 1200) msg = txt.T("Good!", "Bagus!")
             ui.center(c, msg, 72, art.YELLOW)
         }
         this.drawFeedback(c)
@@ -242,7 +242,7 @@ class CountAct extends Activity {
             if (this.count == this.target) {
                 this.round++
                 if (this.round >= this.p1) {
-                    this.finish(act.starsFromMistakes(this.mistakes, 1))
+                    this.finish(act.starsFromMistakes(this.mistakes, 2))
                     return
                 }
                 this.good(txt.T("Yes! That's ", "Ya! Itu ") + this.target + "!")
@@ -346,7 +346,7 @@ class HoldAct extends Activity {
     success() {
         this.round++
         if (this.round >= this.p1) {
-            this.finish(act.starsFromMistakes(this.mistakes, 2))
+            this.finish(act.starsFromMistakes(this.mistakes, 3))
             return
         }
         this.good(txt.T("Well done!", "Syabas!"))

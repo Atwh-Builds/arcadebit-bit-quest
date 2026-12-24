@@ -39,7 +39,47 @@ namespace act {
         if (k == levels.K_REACT) return new ReactAct(L)
         if (k == levels.K_COUNT) return new CountAct(L)
         if (k == levels.K_HOLD) return new HoldAct(L)
+        if (k == levels.K_DRAW) return new DrawAct(L)
+        if (k == levels.K_XY) return new XYAct(L)
+        if (k == levels.K_LEDMATCH || k == levels.K_LEDWORD) return new LedQuizAct(L)
+        if (k == levels.K_PITCH) return new PitchAct(L)
+        if (k == levels.K_ECHO) return new EchoAct(L)
+        if (k == levels.K_SFXMATCH) return new ShapeAct(L)
+        if (k == levels.K_COMPOSE) return new TuneAct(L)
+        if (k == levels.K_TILTDIR) return new TiltDirAct(L)
+        if (k == levels.K_BUBBLE) return new BubbleAct(L)
+        if (k == levels.K_MAZE) return new MazeAct(L)
+        if (k == levels.K_SHAKE) return new ShakeAct(L)
+        if (k == levels.K_CATCH) return new CatchAct(L)
+        if (k == levels.K_CALIB || k == levels.K_NORTH || k == levels.K_NESW) return new CompassAct(L)
+        if (k == levels.K_MAGNET) return new MagnetAct(L)
+        if (k == levels.K_RADIOSEND) return new SendAct(L)
+        if (k == levels.K_GROUP) return new GroupAct(L)
+        if (k == levels.K_DECODE) return new DecodeAct(L)
+        if (k == levels.K_SIGNAL) return new SignalAct(L)
+        if (k == levels.K_CODE) return new CodeAct(L)
         return new PressAct(L)
+    }
+
+    /** a random whole number lo..hi that is not `not` (when possible) */
+    export function pick(lo: number, hi: number, not: number): number {
+        if (hi <= lo) return lo
+        let v = Math.randomRange(lo, hi)
+        if (v == not) v = v == hi ? lo : v + 1
+        return v
+    }
+
+    /** 0..n-1 in a random order (in order in test mode) */
+    export function shuffled(n: number): number[] {
+        const o: number[] = []
+        for (let i = 0; i < n; i++) o.push(i)
+        for (let i = n - 1; i > 0 && !testMode; i--) {
+            const j = Math.randomRange(0, i)
+            const t = o[i]
+            o[i] = o[j]
+            o[j] = t
+        }
+        return o
     }
 }
 
@@ -54,6 +94,7 @@ class Activity {
     feedback: number            // 0 none, 1 good, 2 oops
     feedbackText: string
     feedbackUntil: number
+    ledNow: string              // what the real LEDs show (drawn on screen in the simulator)
 
     constructor(level: number) {
         this.level = level
@@ -66,6 +107,7 @@ class Activity {
         this.feedback = 0
         this.feedbackText = ""
         this.feedbackUntil = 0
+        this.ledNow = ""
     }
 
     // ----- to override -----
@@ -99,6 +141,21 @@ class Activity {
         this.feedbackText = text
         this.feedbackUntil = game.runtime() + act.FEEDBACK_MS + 500
         this.dirty = true
+    }
+
+    /** show a picture on the real LEDs */
+    led(p: string) {
+        if (p != this.ledNow) {
+            this.ledNow = p
+            leds.show(p)
+        }
+    }
+
+    /** no real LEDs (the simulator): draw what they would show, small */
+    drawLedPreview(c: Image, x: number, y: number) {
+        if (leds.present()) return
+        ui.panel(c, x - 2, y - 2, 23, 23, art.BLACK)
+        ui.ledGrid(c, x, y, this.ledNow, 3, 4, art.RED, art.PANEL)
     }
 
     feedbackOn(): boolean {

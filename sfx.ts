@@ -38,6 +38,12 @@ namespace sfx {
     export function star() { bg(fx(WaveShape.Square, 1300, 2400, 110, 0, 120)) }
     /** a plain note, used by the sound lessons */
     export function note(f: number, ms: number) { bg(fx(WaveShape.Triangle, f, f, 150, 120, ms)) }
+    /** a sound that slides from f0 to f1 (sound shapes) */
+    export function sweep(f0: number, f1: number, ms: number) { bg(fx(WaveShape.Sine, f0, f1, 160, 140, ms)) }
+    /** radio static: a wrong group */
+    export function hiss() { bg(fx(WaveShape.Noise, 3000, 2500, 60, 30, 500)) }
+    /** a short radio blip */
+    export function blip() { bg(fx(WaveShape.Sine, 1800, 2200, 90, 0, 40)) }
     export function win() { tune([523, 659, 784, 0, 1047], 90, WaveShape.Square) }
     export function fanfare() { tune([523, 523, 784, 0, 659, 784, 1047], 110, WaveShape.Square) }
 }

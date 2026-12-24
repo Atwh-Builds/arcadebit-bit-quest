@@ -81,22 +81,100 @@ namespace art {
     }
 
     // ---------- 5x5 LED pictures: 25 characters, "#" = on ----------
-    export const LED_A = ".##.." + "#..#." + "####." + "#..#." + "#..#."
-    export const LED_B = "###.." + "#..#." + "###.." + "#..#." + "###.."
+    // All drawn for BIT:QUEST (letters are 5 LEDs wide, icons are our own).
+    export const LED_A = ".###." + "#...#" + "#####" + "#...#" + "#...#"
+    export const LED_B = "####." + "#...#" + "####." + "#...#" + "####."
     export const LED_AB = "#...#" + "#...#" + "..#.." + "#...#" + "#...#"
-    export const LED_SMILE = "....." + ".#.#." + "....." + "#...#" + ".###."
-    export const LED_TICK = "....." + "....#" + "...#." + "#.#.." + ".#..."
-    export const LED_CROSS = "#...#" + ".#.#." + "..#.." + ".#.#." + "#...#"
+    export const LED_SMILE = ".#.#." + ".#.#." + "....." + "#...#" + ".###."
+    export const LED_SAD = ".#.#." + ".#.#." + "....." + ".###." + "#...#"
+    export const LED_TICK = "....#" + "...##" + "#.##." + "###.." + ".#..."
+    export const LED_CROSS = "....." + ".#.#." + "..#.." + ".#.#." + "....."
     export const LED_ALL = "#####" + "#####" + "#####" + "#####" + "#####"
     export const LED_NONE = "....." + "....." + "....." + "....." + "....."
-    export const LED_HEART = ".#.#." + "#####" + "#####" + ".###." + "..#.."
+    export const LED_HEART = "##.##" + "#####" + "#####" + ".###." + "..#.."
     export const LED_STAR = "..#.." + "#####" + ".###." + ".#.#." + "#...#"
     export const LED_QUESTION = ".###." + "#...#" + "..##." + "....." + "..#.."
+    export const LED_HOUSE = "..#.." + ".#.#." + "#...#" + "#.#.#" + "#.#.#"
+    export const LED_FISH = "....." + ".##.#" + "#####" + ".##.#" + "....."
+    export const LED_TREE = ".###." + "#####" + ".###." + "..#.." + ".###."
+    export const LED_MOON = ".###." + "##..." + "#...." + "##..." + ".###."
+    export const LED_NOTE = "..##." + "..#.#" + "..#.." + "###.." + "###.."
+    /** arrows: 0 up, 1 right, 2 down, 3 left */
+    export const LED_ARROWS = [
+        "..#.." + ".###." + "#####" + "..#.." + "..#..",
+        "..#.." + "..##." + "#####" + "..##." + "..#..",
+        "..#.." + "..#.." + "#####" + ".###." + "..#..",
+        "..#.." + ".##.." + "#####" + ".##.." + "..#.."
+    ]
+    /** the icons used by the LED and radio levels, and their names */
+    export const ICONS = [LED_HEART, LED_SMILE, LED_STAR, LED_HOUSE, LED_FISH, LED_TREE, LED_MOON, LED_SAD]
+    export function iconName(i: number): string {
+        switch (i) {
+            case 0: return txt.T("HEART", "HATI")
+            case 1: return txt.T("SMILE", "SENYUM")
+            case 2: return txt.T("STAR", "BINTANG")
+            case 3: return txt.T("HOUSE", "RUMAH")
+            case 4: return txt.T("FISH", "IKAN")
+            case 5: return txt.T("TREE", "POKOK")
+            case 6: return txt.T("MOON", "BULAN")
+            default: return txt.T("SAD", "SEDIH")
+        }
+    }
+
+    // a 5x5 letter font (5 LEDs wide) for the letters the levels use
+    export const LETTERS = "ABCEHILNOSTU"
+    const GLYPHS = [
+        ".###." + "#...#" + "#####" + "#...#" + "#...#",
+        "####." + "#...#" + "####." + "#...#" + "####.",
+        ".####" + "#...." + "#...." + "#...." + ".####",
+        "#####" + "#...." + "####." + "#...." + "#####",
+        "#...#" + "#...#" + "#####" + "#...#" + "#...#",
+        "#####" + "..#.." + "..#.." + "..#.." + "#####",
+        "#...." + "#...." + "#...." + "#...." + "#####",
+        "#...#" + "##..#" + "#.#.#" + "#..##" + "#...#",
+        ".###." + "#...#" + "#...#" + "#...#" + ".###.",
+        ".####" + "#...." + ".###." + "....#" + "####.",
+        "#####" + "..#.." + "..#.." + "..#.." + "..#..",
+        "#...#" + "#...#" + "#...#" + "#...#" + ".###."
+    ]
+    export function letter(ch: string): string {
+        const i = LETTERS.indexOf(ch)
+        return i >= 0 ? GLYPHS[i] : LED_QUESTION
+    }
 
     /** n dots lit, filling row by row (0..25) */
     export function ledCount(n: number): string {
         let s = ""
         for (let i = 0; i < 25; i++) s = s + (i < n ? "#" : ".")
+        return s
+    }
+
+    /** a bar graph: n of 5 columns lit from the left, full height */
+    export function ledBars(n: number): string {
+        let s = ""
+        for (let i = 0; i < 25; i++) s = s + (i % 5 < n ? "#" : ".")
+        return s
+    }
+
+    /** one LED on at x, y (0..4) */
+    export function ledDot(x: number, y: number): string {
+        let s = ""
+        for (let i = 0; i < 25; i++) s = s + (i == y * 5 + x ? "#" : ".")
+        return s
+    }
+
+    /** a needle from the middle pointing at deg (clockwise from the top edge) */
+    export function ledNeedle(deg: number): string {
+        const a = deg * Math.PI / 180
+        const on: boolean[] = []
+        for (let i = 0; i < 25; i++) on.push(i == 12)
+        for (let r = 1; r <= 2; r++) {
+            const x = 2 + Math.round(Math.sin(a) * r)
+            const y = 2 - Math.round(Math.cos(a) * r)
+            on[y * 5 + x] = true
+        }
+        let s = ""
+        for (let i = 0; i < 25; i++) s = s + (on[i] ? "#" : ".")
         return s
     }
 }

@@ -1,7 +1,7 @@
 {
     "name": "BIT:QUEST",
     "version": "0.1.0",
-    "description": "BIT:QUEST - learn the micro:bit on the Cytron ARCADE:BIT",
+    "description": "BIT:QUEST - learn how computers work, on the Cytron ARCADE:BIT",
     "dependencies": {
         "hw---arcadebit": "file:hw/arcadebit",
         "radio": "*",
@@ -18,6 +18,13 @@
         "ui.ts",
         "act.ts",
         "act_buttons.ts",
+        "motion.ts",
+        "act_leds.ts",
+        "act_sound.ts",
+        "act_tilt.ts",
+        "act_compass.ts",
+        "act_radio.ts",
+        "act_code.ts",
         "app.ts",
         "main.ts"
     ],
